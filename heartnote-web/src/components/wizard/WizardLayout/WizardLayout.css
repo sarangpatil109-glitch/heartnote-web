@@ -1,0 +1,112 @@
+.wiz-shell {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Topbar ─── */
+.wiz-topbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 1.75rem;
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  flex-shrink: 0;
+}
+
+.wiz-topbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.wiz-topbar__logo-text {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.wiz-topbar__center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wiz-topbar__headline {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.wiz-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.wiz-topbar__draft-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+}
+
+.wiz-topbar__draft-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+  background: var(--gold-soft);
+}
+
+.wiz-topbar__exit-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all var(--dur) var(--ease);
+}
+
+.wiz-topbar__exit-btn:hover {
+  color: var(--rose);
+  border-color: rgba(201,100,90,0.3);
+  background: var(--rose-soft);
+}
+
+/* ─── Main ─── */
+.wiz-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 560px) {
+  .wiz-topbar { padding: 0 1rem; }
+  .wiz-topbar__headline { display: none; }
+  .wiz-topbar__draft-btn span { display: none; }
+}

@@ -1,0 +1,115 @@
+.prog-bar {
+  background: var(--surface-solid);
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 2rem;
+  flex-shrink: 0;
+}
+
+.prog-bar__track {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* ─── Step node ─── */
+.prog-bar__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.prog-bar__node {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text-muted);
+  cursor: default;
+  transition: all 0.35s var(--ease);
+  position: relative;
+}
+
+.prog-bar__node--done {
+  background: var(--grad-primary);
+  border-color: transparent;
+  color: #fff;
+}
+
+.prog-bar__node--active {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-soft);
+  animation: nodePulse 2s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--gold-soft); }
+  50%       { box-shadow: 0 0 0 7px rgba(201,169,110,0.06); }
+}
+
+.prog-bar__node--click {
+  cursor: pointer;
+}
+
+.prog-bar__node--click:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px var(--gold-soft);
+}
+
+.prog-bar__node-num {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ─── Label ─── */
+.prog-bar__label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-subtle);
+  white-space: nowrap;
+  transition: color var(--dur);
+  letter-spacing: 0.03em;
+}
+
+.prog-bar__label--active { color: var(--gold); }
+.prog-bar__label--done   { color: var(--text-muted); }
+
+/* ─── Connector line ─── */
+.prog-bar__connector {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 15px 4px 0;
+  border-radius: 2px;
+  overflow: hidden;
+  min-width: 16px;
+}
+
+.prog-bar__connector-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--grad-primary);
+  border-radius: 2px;
+  transition: width 0.5s var(--ease);
+}
+
+.prog-bar__connector-fill--done { width: 100%; }
+
+/* ─── Responsive — hide labels below 600px ─── */
+@media (max-width: 640px) {
+  .prog-bar { padding: 0.85rem 1rem; }
+  .prog-bar__label { display: none; }
+  .prog-bar__node  { width: 26px; height: 26px; }
+  .prog-bar__node-num { font-size: 0.65rem; }
+}

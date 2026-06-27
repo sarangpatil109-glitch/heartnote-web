@@ -1,0 +1,208 @@
+.step-summary { }
+
+/* ─── Two-column layout ─── */
+.summary-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ─── Summary list ─── */
+.summary-list {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.summary-list__head {
+  padding: 1.1rem 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ─── Summary row ─── */
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--dur);
+}
+
+.summary-row:last-child { border-bottom: none; }
+.summary-row:hover { background: var(--gold-soft); }
+
+.summary-row__icon {
+  font-size: 0.8rem;
+  color: var(--gold);
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+.summary-row__label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.summary-row__value {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+}
+
+/* ─── Pricing card ─── */
+.summary-pricing {
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 80px;
+}
+
+.summary-pricing__plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.summary-pricing__plan-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-pricing__price {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.1rem;
+}
+
+.summary-pricing__currency {
+  font-size: 1.2rem;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.summary-pricing__sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.summary-pricing__divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* Features */
+.summary-pricing__features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.summary-pricing__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.summary-pricing__feature svg { color: var(--gold); flex-shrink: 0; }
+
+/* Note */
+.summary-pricing__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+}
+
+.summary-pricing__note svg { flex-shrink: 0; color: var(--text-muted); margin-top: 1px; }
+
+.summary-pricing__note--upgrade {
+  background: var(--gold-soft);
+  border: 1px solid rgba(201,169,110,0.2);
+  color: var(--gold);
+}
+
+.summary-pricing__note--upgrade svg { color: var(--gold); }
+
+/* CTA */
+.summary-pricing__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--grad-primary);
+  border: none;
+  border-radius: 100px;
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201,169,110,0.35);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), opacity var(--dur);
+}
+
+.summary-pricing__cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,169,110,0.5);
+}
+
+.summary-pricing__cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.summary-pricing__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.summary-pricing__safe {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-pricing { position: static; }
+}

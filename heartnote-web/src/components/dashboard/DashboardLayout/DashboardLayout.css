@@ -1,0 +1,56 @@
+/* ─── Dashboard Shell ─── */
+
+.dash-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+  transition: grid-template-columns 0.35s var(--ease);
+}
+
+.dash-shell--collapsed {
+  grid-template-columns: 64px 1fr;
+}
+
+/* Mobile backdrop */
+.dash-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fadeIn 0.2s var(--ease);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Right column */
+.dash-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollable content area */
+.dash-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .dash-shell,
+  .dash-shell--collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-content {
+    padding: 1.25rem;
+  }
+}

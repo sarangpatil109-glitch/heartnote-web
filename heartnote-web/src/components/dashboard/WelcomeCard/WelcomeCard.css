@@ -1,0 +1,183 @@
+.welcome-card {
+  position: relative;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 2rem;
+  animation: welcomeIn 0.6s var(--ease) both;
+}
+
+@keyframes welcomeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Ambient orb */
+.welcome-card__orb {
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.welcome-card__body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* ─── Left ─── */
+.welcome-card__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.welcome-card__greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.welcome-card__wave {
+  font-style: normal;
+  font-size: 1.4rem;
+  animation: wave 2.5s ease-in-out 0.5s both;
+  display: inline-block;
+  transform-origin: 70% 80%;
+}
+
+@keyframes wave {
+  0%  { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100%{ transform: rotate(0deg); }
+}
+
+.welcome-card__sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.welcome-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--grad-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.7rem 1.5rem;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201,169,110,0.3);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  width: fit-content;
+}
+
+.welcome-card__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,169,110,0.45);
+}
+
+/* ─── Right ─── */
+.welcome-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+
+.welcome-card__plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(201,169,110,0.25);
+  border-radius: 100px;
+  padding: 0.3rem 0.85rem 0.3rem 0.65rem;
+  letter-spacing: 0.02em;
+}
+
+.welcome-card__plan-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+.welcome-card__stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.welcome-card__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.welcome-card__stat-icon {
+  color: var(--text-muted);
+}
+
+.welcome-card__stat--green .welcome-card__stat-icon { color: #4ade80; }
+.welcome-card__stat--green .welcome-card__stat-value { color: #4ade80; }
+
+.welcome-card__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1;
+}
+
+.welcome-card__stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 860px) {
+  .welcome-card__body { flex-direction: column; align-items: flex-start; }
+  .welcome-card__right { align-items: flex-start; }
+  .welcome-card { padding: 1.75rem; }
+}
+
+@media (max-width: 480px) {
+  .welcome-card__stats { gap: 1rem; }
+  .welcome-card { padding: 1.5rem; border-radius: var(--radius-lg); }
+}

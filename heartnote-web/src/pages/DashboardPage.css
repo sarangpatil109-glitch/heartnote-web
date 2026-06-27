@@ -1,0 +1,121 @@
+.dash-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  animation: pageIn 0.4s var(--ease) both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Section ─── */
+.dash-section {
+  margin-bottom: 2.5rem;
+}
+
+.dash-section--last {
+  margin-bottom: 0;
+  padding-bottom: 2rem;
+}
+
+.dash-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.dash-section__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.dash-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--gold);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: gap var(--dur) var(--ease), opacity var(--dur);
+}
+
+.dash-section__link:hover { opacity: 0.75; gap: 0.55rem; }
+
+/* ─── Quick Actions grid ─── */
+.dash-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* ─── Websites grid ─── */
+.dash-websites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+/* ─── Empty wrap ─── */
+.dash-empty-wrap {
+  border-radius: var(--radius-xl);
+}
+
+/* ─── Orders table ─── */
+.dash-orders-table {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.orders-table-head {
+  display: grid;
+  grid-template-columns: 140px 1fr 90px 80px 100px 90px;
+  gap: 1rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.orders-table-head__cell {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1000px) {
+  .dash-websites-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .dash-qa-grid { grid-template-columns: 1fr; }
+  .dash-websites-grid { grid-template-columns: 1fr; }
+
+  .orders-table-head {
+    grid-template-columns: 120px 1fr 80px 90px;
+  }
+
+  /* Hide plan and date headers on tablet */
+  .orders-table-head__cell:nth-child(3),
+  .orders-table-head__cell:nth-child(5) { display: none; }
+}
+
+@media (max-width: 560px) {
+  .orders-table-head {
+    grid-template-columns: 1fr 70px 80px;
+  }
+
+  .orders-table-head__cell:nth-child(1),
+  .orders-table-head__cell:nth-child(3),
+  .orders-table-head__cell:nth-child(5) { display: none; }
+}
